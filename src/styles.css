@@ -1,0 +1,121 @@
+/* ======== TOKENS / ROOT ======== */
+:root{
+  --bg:#0b0c10;
+  --panel:#12151c;
+  --text:#e9eef5;
+  --muted:#9aa3b2;
+  --primary:#4f46e5;
+  --radius:12px;
+  --gap:12px;
+}
+
+/* ======== RESET BÁSICO ======== */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+h1{font-size:28px;margin:0 0 8px}
+h2{font-size:18px;margin:0 0 8px;color:#dbe2ea}
+
+/* ======== LAYOUT GERAL ======== */
+.container{max-width:1080px;margin:32px auto;padding:0 16px}
+.mt{margin-top:24px}
+.loading{opacity:.8;margin-top:12px}
+
+/* ======== GRIDS ======== */
+.grid{display:grid;gap:var(--gap)}
+.grid--cards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+
+/* ======== CARD GENÉRICO ======== */
+.card{
+  background:var(--panel);
+  border:1px solid #1a1e27;
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+
+/* ======== CARD: MÍDIA ======== */
+.card__media{
+  aspect-ratio:4/3;
+  display:grid;
+  place-items:center;
+  background:#0f1218;
+  border-bottom:1px solid #1a1e27;
+}
+.card__media img{width:100%;height:100%;object-fit:cover}
+.card__placeholder{
+  color:var(--muted);
+  font-size:14px;
+  border:1px dashed #2a2f3a;
+  padding:8px 10px;
+  border-radius:8px;
+}
+
+/* ======== CARD: CORPO ======== */
+.card__body{padding:12px 14px 16px}
+.card__title{font-size:16px;margin:0 0 4px}
+.card__price{color:#c7d2fe;font-weight:600;margin:0}
+.card__desc{color:var(--muted);font-size:14px;margin:6px 0 0}
+
+/* ======== FORM (SEÇÃO) ======== */
+.form{
+  padding:16px;
+  border:1px solid #1a1e27;
+  border-radius:var(--radius);
+  background:var(--panel);
+}
+.form .grid{grid-template-columns:repeat(12,1fr)}
+.field{display:grid;gap:6px}
+.field--full{grid-column:1/-1}
+/* Ordem dos campos: 1 nome | 2 preço | 3 imagem | 4 descrição */
+.form .field:nth-child(1){grid-column:span 5}
+.form .field:nth-child(2){grid-column:span 3}
+.form .field:nth-child(3){grid-column:span 4}
+.form .field:nth-child(4){grid-column:1/-1}
+
+/* ======== CAMPOS ======== */
+input,textarea{
+  width:100%;
+  background:#0b0e14;
+  color:var(--text);
+  border:1px solid #1c2230;
+  border-radius:10px;
+  padding:10px 12px;
+  outline:none;
+}
+input:focus,textarea:focus{
+  border-color:#394155;
+  box-shadow:0 0 0 3px rgba(79,70,229,.25);
+}
+input::placeholder,textarea::placeholder{color:#6b7280}
+
+/* ======== AÇÕES / BOTÕES ======== */
+.actions{margin-top:8px}
+.btn{
+  border:0;
+  background:var(--primary);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn:focus{
+  outline:2px solid #6366f1;
+  outline-offset:2px;
+}
+
+/* ======== ERROS / FEEDBACK ======== */
+.error{
+  margin-top:8px;
+  padding:8px 10px;
+  background:#2f1418;
+  color:#fca5a5;
+  border:1px solid #7f1d1d;
+  border-radius:10px;
+  font-size:14px;
+}
